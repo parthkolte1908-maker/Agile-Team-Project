@@ -21,7 +21,12 @@ This is a simple Rock Paper Scissors game made using HTML, CSS, and JavaScript.
 - Shows the winner
 
 
-# Rock Paper Scissors Game
+<img 
+    src="https://upload.wikimedia.org/wikipedia/commons/6/67/Rock-paper-scissors.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+    alt="Rock Paper Scissors Game"
+    width="600"
+    height="300"
+>
 
-![Rock Paper Scissors](https://placehold.co/600x250/ADD8E6/000000?text=Rock+Paper+Scissors+Game)
+
 Enjoy playing! 🎮
