@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            text-align: center;
+            background: lightblue;
+            font-family: Arial;
+            padding: 40px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        button {
+            font-size: 25px;
+            padding: 15px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        #result {
+            font-size: 25px;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎮 Rock Paper Scissors</h1>
+
+    <p>Choose your move!</p>
+
+    <button onclick="play('Rock')">🪨 Rock</button>
+    <button onclick="play('Paper')">📄 Paper</button>
+    <button onclick="play('Scissors')">✂️ Scissors</button>
+
+    <h2 id="result">Let's Play!</h2>
+
+    <script>
+        function play(user) {
+            let choices = ["Rock", "Paper", "Scissors"];
+
+            let computer = choices[
+                Math.floor(Math.random() * 3)
+            ];
+
+            let message = "";
+
+            if (user === computer) {
+                message = "It's a Draw! 😐";
+            }
+            else if (
+                (user === "Rock" && computer === "Scissors") ||
+                (user === "Paper" && computer === "Rock") ||
+                (user === "Scissors" && computer === "Paper")
+            ) {
+                message = "You Win! 🎉";
+            }
+            else {
+                message = "Computer Wins! 🤖";
+            }
+
+            document.getElementById("result").innerHTML =
+                message + "<br>You: " + user +
+                "<br>Computer: " + computer;
+        }
+    </script>
+
+</body>
+</html>
