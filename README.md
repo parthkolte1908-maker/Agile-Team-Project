@@ -20,4 +20,8 @@ This is a simple Rock Paper Scissors game made using HTML, CSS, and JavaScript.
 - Random computer moves
 - Shows the winner
 
+
+# Rock Paper Scissors Game
+
+![Rock Paper Scissors](https://placehold.co/600x250/ADD8E6/000000?text=Rock+Paper+Scissors+Game)
 Enjoy playing! 🎮
