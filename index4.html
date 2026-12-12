@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Racing Game</title>
+<style>
+body {
+    background: #222;
+    text-align: center;
+    color: white;
+    font-family: Arial;
+}
+canvas {
+    background: #555;
+    border: 4px solid white;
+}
+</style>
+</head>
+<body>
+
+<h1>🏎️ Car Racing Game</h1>
+<h3 id="score">Score: 0</h3>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let car = {x:175, y:500, w:50, h:80};
+let enemy = {x:100, y:-100, w:50, h:80};
+let score = 0;
+let speed = 5;
+let over = false;
+
+document.addEventListener("keydown", function(e) {
+    if(e.key === "ArrowLeft" && car.x > 0)
+        car.x -= 25;
+
+    if(e.key === "ArrowRight" && car.x < 350)
+        car.x += 25;
+
+    if(e.key.toLowerCase() === "r" && over) {
+        score = 0;
+        speed = 5;
+        enemy.y = -100;
+        over = false;
+        play();
+    }
+});
+
+function play() {
+    if(over) return;
+
+    ctx.clearRect(0,0,400,600);
+
+    ctx.fillStyle = "#333";
+    ctx.fillRect(40,0,320,600);
+
+    ctx.strokeStyle = "white";
+    ctx.setLineDash([30,20]);
+    ctx.beginPath();
+    ctx.moveTo(200,0);
+    ctx.lineTo(200,600);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "blue";
+    ctx.fillRect(car.x,car.y,car.w,car.h);
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(enemy.x,enemy.y,enemy.w,enemy.h);
+
+    enemy.y += speed;
+
+    if(enemy.y > 600) {
+        enemy.y = -100;
+        enemy.x = 50 + Math.random()*250;
+        score++;
+        speed += 0.3;
+    }
+
+    if(car.x < enemy.x+enemy.w &&
+       car.x+car.w > enemy.x &&
+       car.y < enemy.y+enemy.h &&
+       car.y+car.h > enemy.y) {
+        over = true;
+    }
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+
+    if(over) {
+        ctx.fillStyle = "yellow";
+        ctx.font = "35px Arial";
+        ctx.fillText("GAME OVER",90,280);
+        ctx.font = "20px Arial";
+        ctx.fillText("Press R to Restart",115,320);
+        return;
+    }
+
+    requestAnimationFrame(play);
+}
+
+play();
+</script>
+</body>
+</html>
